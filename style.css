@@ -517,13 +517,6 @@ textarea {
   font-size: 28px;
   margin: 8px 0 6px;
 }
-.calcp .chips {
-  margin-bottom: 0;
-}
-.calcp .chip {
-  background: var(--in);
-}
-
 /* Versionszeile */
 .ver {
   text-align: center;
