@@ -530,3 +530,11 @@ textarea {
   font-weight: 600;
   padding: 4px;
 }
+
+/* Rechner: alles zentriert */
+.calcp {
+  text-align: center;
+}
+.calc-line {
+  justify-content: center;
+}
