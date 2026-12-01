@@ -1160,14 +1160,6 @@ function calc() {
   $("cres").textContent =
     p === null || k === null ? "–" : Math.round(k * p) / 100 + " kg";
 }
-[50, 60, 70, 80, 90].forEach(function (p) {
-  var b = el("button", "chip", p + " %");
-  b.onclick = function () {
-    $("cp").value = p;
-    calc();
-  };
-  $("cchips").appendChild(b);
-});
 $("cp").addEventListener("input", calc);
 $("ck").addEventListener("input", calc);
 $("tc").onclick = function () {
@@ -1175,7 +1167,7 @@ $("tc").onclick = function () {
 };
 
 // ===== Version & Aktualisieren =====
-var VERSION = "2026-12-01 · 3";
+var VERSION = "2026-12-01 · 4";
 function refreshApp() {
   var done = function () {
     location.reload();
