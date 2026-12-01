@@ -464,3 +464,62 @@ textarea {
 .grp {
   margin-top: 8px;
 }
+
+/* Tabs mit vier Einträgen */
+.tabs button {
+  padding: 10px 4px;
+  font-size: 15px;
+}
+
+/* Rechner */
+.calc-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.calc-row label {
+  flex: 1;
+  font-weight: 600;
+}
+.calc-row input {
+  width: 42%;
+}
+.calc-res {
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--ac);
+  text-align: center;
+  margin: 14px 0 4px;
+}
+
+/* Rechner unter der Timer-Zeile */
+.calcp {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+.calcp[hidden] {
+  display: none;
+}
+.calc-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.calc-line input {
+  width: 72px;
+  padding: 8px 4px;
+}
+.calcp .calc-res {
+  font-size: 28px;
+  margin: 8px 0 6px;
+}
+.calcp .chips {
+  margin-bottom: 0;
+}
+.calcp .chip {
+  background: var(--in);
+}
