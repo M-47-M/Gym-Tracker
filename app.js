@@ -193,7 +193,7 @@ function build(keep) {
             : lv.k[k] || lv.k[lv.k.length - 1] || "";
         else val = has ? cv[f][k] || "" : "";
         inp.type = "text";
-        inp.setAttribute("inputmode", f === "r" ? "numeric" : "decimal");
+        inp.setAttribute("inputmode", "decimal");
         if (f === "r") inp.addEventListener("input", fmtRir);
         inp.id = f + i + "_" + k;
         inp.value = val;
@@ -1148,3 +1148,28 @@ timerUI();
 // ===== Offline-Nutzung (Service Worker) =====
 if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0)
   navigator.serviceWorker.register("sw.js").catch(function () {});
+
+// ===== Rechner: Prozent von kg (Arbeitssatz), in der Timer-Zeile =====
+function num(v) {
+  var n = parseFloat(String(v).replace(",", "."));
+  return isNaN(n) ? null : n;
+}
+function calc() {
+  var p = num($("cp").value),
+    k = num($("ck").value);
+  $("cres").textContent =
+    p === null || k === null ? "–" : Math.round(k * p) / 100 + " kg";
+}
+[50, 60, 70, 80, 90].forEach(function (p) {
+  var b = el("button", "chip", p + " %");
+  b.onclick = function () {
+    $("cp").value = p;
+    calc();
+  };
+  $("cchips").appendChild(b);
+});
+$("cp").addEventListener("input", calc);
+$("ck").addEventListener("input", calc);
+$("tc").onclick = function () {
+  $("calc").hidden = !$("calc").hidden;
+};
