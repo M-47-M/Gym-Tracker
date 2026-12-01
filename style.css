@@ -523,3 +523,17 @@ textarea {
 .calcp .chip {
   background: var(--in);
 }
+
+/* Versionszeile */
+.ver {
+  text-align: center;
+  margin-top: 14px;
+}
+.linkbtn {
+  border: 0;
+  background: none;
+  color: var(--ac);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px;
+}
