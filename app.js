@@ -1167,7 +1167,7 @@ $("tc").onclick = function () {
 };
 
 // ===== Version & Aktualisieren =====
-var VERSION = "2026-12-01 · 4";
+var VERSION = "2026-12-01 · 5";
 function refreshApp() {
   var done = function () {
     location.reload();
