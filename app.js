@@ -1173,3 +1173,41 @@ $("ck").addEventListener("input", calc);
 $("tc").onclick = function () {
   $("calc").hidden = !$("calc").hidden;
 };
+
+// ===== Version & Aktualisieren =====
+var VERSION = "2026-12-01 · 3";
+function refreshApp() {
+  var done = function () {
+    location.reload();
+  };
+  if (!("serviceWorker" in navigator)) return done();
+  navigator.serviceWorker
+    .getRegistrations()
+    .then(function (rs) {
+      return Promise.all(
+        rs.map(function (r) {
+          return r.unregister();
+        }),
+      );
+    })
+    .then(function () {
+      return window.caches
+        ? caches.keys().then(function (ks) {
+            return Promise.all(
+              ks.map(function (k) {
+                return caches.delete(k);
+              }),
+            );
+          })
+        : null;
+    })
+    .then(done, done);
+}
+(function () {
+  var v = el("div", "hint ver"),
+    b = el("button", "linkbtn", "Aktualisieren");
+  v.appendChild(document.createTextNode("Version " + VERSION + " · "));
+  b.onclick = refreshApp;
+  v.appendChild(b);
+  $("v1").appendChild(v);
+})();
