@@ -26,6 +26,29 @@
         <div class="timer" id="timer">
           <span>⏱ Timer</span><b id="tt">00:00</b
           ><button id="tr" class="go">Start</button>
+          <button id="tc">Rechner</button>
+        </div>
+        <div class="calcp" id="calc" hidden>
+          <div class="calc-line">
+            <input
+              id="cp"
+              type="text"
+              inputmode="decimal"
+              placeholder="80"
+              autocomplete="off"
+            />
+            <span>% von</span>
+            <input
+              id="ck"
+              type="text"
+              inputmode="decimal"
+              placeholder="89"
+              autocomplete="off"
+            />
+            <span>kg</span>
+          </div>
+          <div class="calc-res" id="cres">–</div>
+          <div class="chips" id="cchips"></div>
         </div>
         <div class="card date">
           <label for="d">Datum:</label><input type="date" id="d" /><button
